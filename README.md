@@ -2,35 +2,7 @@
 
 Plataforma distribuida basada en microservicios con Spring Boot, GraphQL, React y Docker/Kubernetes.
 
-## 📐 Arquitectura
-
-```
-┌─────────────────────────────────────────────────────┐
-│                    Frontend (React)                  │
-│            React Router + Apollo Client              │
-└─────────────────────┬───────────────────────────────┘
-                      │ GraphQL
-┌─────────────────────▼───────────────────────────────┐
-│              BFF Service (Spring Boot)               │
-│           GraphQL API · Puerto 8080                  │
-└──────┬──────────────┬──────────────┬────────────────┘
-       │ REST          │ REST          │ REST
-┌──────▼──────┐ ┌──────▼──────┐ ┌────▼────────┐
-│ User Service│ │Prod. Service│ │Order Service│
-│  Port 8081  │ │  Port 8082  │ │  Port 8083  │
-└──────┬──────┘ └──────┬──────┘ └──────┬──────┘
-       │               │               │
-       └───────────────┼───────────────┘
-                       │
-              ┌────────▼────────┐
-              │   PostgreSQL 15  │
-              │  usersdb        │
-              │  productsdb     │
-              │  ordersdb       │
-              └─────────────────┘
-```
-
-## 🏗️ Estructura del Proyecto
+## Estructura del Proyecto
 
 ```
 proyecto-final/
@@ -150,12 +122,7 @@ infrastructure/
   security/    → JWT, Filters
 ```
 
-### SOLID
-- **S** – Cada clase tiene una sola responsabilidad
-- **O** – Extensión por interfaces, no modificación
-- **L** – Los adaptadores son intercambiables  
-- **I** – Repositorios separados por dominio
-- **D** – Inyección de dependencias en todos los niveles
+
 
 ## 📋 Ejemplos de uso GraphQL
 
@@ -191,9 +158,4 @@ query {
 }
 ```
 
-## 🔐 Seguridad
-- Autenticación con JWT (HS256)
-- Roles: `USER` y `ADMIN`
-- Rutas protegidas en frontend con React Router
-- Endpoints de admin protegidos con `@PreAuthorize`
-- Token enviado en header `Authorization: Bearer <token>`
+
