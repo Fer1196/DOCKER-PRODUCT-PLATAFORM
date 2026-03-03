@@ -1,0 +1,58 @@
+type Query {
+    user(id: ID!): User
+    products: [Product!]!
+    product(id: ID!): Product
+    order(id: ID!): Order
+    ordersByUser(userId: ID!): [Order!]!
+}
+
+type Mutation {
+    register(name: String!, email: String!, password: String!): AuthPayload!
+    login(email: String!, password: String!): AuthPayload!
+    createProduct(name: String!, description: String, price: Float!, stock: Int!): Product!
+    updateProduct(id: ID!, name: String!, description: String, price: Float!, stock: Int!): Product!
+    deleteProduct(id: ID!): Boolean!
+    createOrder(userId: ID!, items: [OrderItemInput!]!): Order!
+    cancelOrder(id: ID!): Order!
+}
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    role: String!
+}
+
+type Product {
+    id: ID!
+    name: String!
+    description: String
+    price: Float!
+    stock: Int!
+}
+
+type Order {
+    id: ID!
+    userId: ID!
+    status: String!
+    total: Float!
+    items: [OrderItem!]!
+    createdAt: String!
+}
+
+type OrderItem {
+    productId: ID!
+    productName: String!
+    quantity: Int!
+    unitPrice: Float!
+}
+
+type AuthPayload {
+    token: String!
+    user: User!
+}
+
+input OrderItemInput {
+    productId: ID!
+    quantity: Int!
+}

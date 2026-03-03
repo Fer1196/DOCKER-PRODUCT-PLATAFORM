@@ -1,0 +1,25 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+  main:
+    allow-circular-references: true
+  datasource:
+    url: jdbc:postgresql://postgres:5432/ordersdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  secret: claveSecretaSuperSeguraDe256BitsParaJWT!!123456789
+
+services:
+  product-service:
+    url: http://product-service:8082

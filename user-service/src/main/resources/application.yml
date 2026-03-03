@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  main:
+    allow-circular-references: true
+  datasource:
+    url: jdbc:postgresql://postgres:5432/usersdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  secret: claveSecretaSuperSeguraDe256BitsParaJWT!!123456789
+  expiration: 86400000

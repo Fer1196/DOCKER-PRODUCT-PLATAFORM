@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bff-service
+  graphql:
+    graphiql:
+      enabled: true
+
+services:
+  user-service:
+    url: http://user-service:8081
+  product-service:
+    url: http://product-service:8082
+  order-service:
+    url: http://order-service:8083
